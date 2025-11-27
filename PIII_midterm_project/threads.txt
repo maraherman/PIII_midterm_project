@@ -1,0 +1,7 @@
+THREAD|1|OOP|Midterm
+POST|1|ANONYMOUS|What type of questions will be in the midterm?|2025-11-15T17:54:36.192341200
+POST|2|PROFESSOR|Exercises like the ones done at the lab.|2025-11-15T17:55:38.876343200
+THREAD|2|OOP|Homework
+POST|3|ANONYMOUS|When do we have to present the homework?|2025-11-15T18:13:15.559621700
+POST|4|PROFESSOR|In two weeks.|2025-11-15T18:13:49.968882100
+POST|5|PROFESSOR|svhhjenw|2025-11-19T23:11:43.775846700

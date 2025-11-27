@@ -1,0 +1,71 @@
+@startuml
+
+interface Identifiable {
+    + long getId()
+}
+
+interface Printable {
+    + String toPrettyString()
+}
+
+class Subject implements Printable {
+    - String code
+    - String name
+    - String professorName
+}
+
+class Post implements Identifiable, Printable {
+    - long id
+    - String authorType
+    - String content
+    - LocalDateTime createdAt
+}
+
+class Question implements Identifiable, Printable {
+    - long id
+    - String subjectCode
+    - String title
+    - List<Post> posts
+}
+
+class ForumRepository {
+    - Map<String, Subject> subjectsByCode
+    - List<QuestionThread> threads
+    - long nextThreadId
+    - long nextPostId
+}
+
+class FileStorage {
+    - String subjectsFile
+    - String threadsFile
+}
+
+class Main {
+}
+
+class InputValidator {
+}
+
+class SubjectNotFound
+class ThreadNotFound
+
+Identifiable <|.. Post
+Identifiable <|.. Question
+
+Printable <|.. Subject
+Printable <|.. Post
+Printable <|.. Question
+
+ForumRepository "1" o-- "*" Subject
+ForumRepository "1" o-- "*" Question
+Question "1" o-- "*" Post
+
+Main --> ForumRepository
+Main --> FileStorage
+Main --> InputValidator
+
+FileStorage --> ForumRepository
+ForumRepository --> SubjectNotFound : throws >
+ForumRepository --> ThreadNotFound : throws >
+
+@enduml
